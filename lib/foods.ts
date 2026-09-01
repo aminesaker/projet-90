@@ -124,6 +124,48 @@ export const FOODS: Food[] = [
   { id: "chocolat-noir", name: "Chocolat noir 70%", cat: "Divers", kcal: 546, p: 8, c: 46, f: 34, unit: "g", portion: { label: "2 carrés (20 g)", grams: 20 } },
   { id: "miel", name: "Miel", cat: "Divers", kcal: 304, p: 0.3, c: 82, f: 0, unit: "g", portion: { label: "1 c. à c. (7 g)", grams: 7 } },
   { id: "ketchup", name: "Ketchup", cat: "Divers", kcal: 112, p: 1.3, c: 26, f: 0.1, unit: "g", portion: { label: "1 c. à s. (15 g)", grams: 15 } },
+
+  // ---- Ajouts : fruits ----
+  { id: "melon", name: "Melon", cat: "Fruits", kcal: 34, p: 0.8, c: 8, f: 0.2, unit: "g", portion: { label: "1 tranche (150 g)", grams: 150 } },
+  { id: "nectarine", name: "Nectarine", cat: "Fruits", kcal: 44, p: 1.1, c: 10, f: 0.3, unit: "g", portion: { label: "1 nectarine (140 g)", grams: 140 } },
+  { id: "peche", name: "Pêche", cat: "Fruits", kcal: 39, p: 0.9, c: 9, f: 0.3, unit: "g", portion: { label: "1 pêche (120 g)", grams: 120 } },
+  { id: "abricot", name: "Abricot", cat: "Fruits", kcal: 48, p: 1.4, c: 11, f: 0.4, unit: "g", portion: { label: "1 abricot (35 g)", grams: 35 } },
+  { id: "poire", name: "Poire", cat: "Fruits", kcal: 57, p: 0.4, c: 15, f: 0.1, unit: "g", portion: { label: "1 poire (170 g)", grams: 170 } },
+  { id: "pasteque", name: "Pastèque", cat: "Fruits", kcal: 30, p: 0.6, c: 8, f: 0.2, unit: "g", portion: { label: "1 tranche (200 g)", grams: 200 } },
+  { id: "clementine", name: "Clémentine / Mandarine", cat: "Fruits", kcal: 46, p: 0.8, c: 11, f: 0.2, unit: "g", portion: { label: "1 clémentine (70 g)", grams: 70 } },
+  { id: "cerises", name: "Cerises", cat: "Fruits", kcal: 63, p: 1, c: 16, f: 0.2, unit: "g" },
+  { id: "framboises", name: "Framboises", cat: "Fruits", kcal: 52, p: 1.2, c: 12, f: 0.7, unit: "g" },
+  { id: "pruneaux", name: "Pruneaux", cat: "Fruits", kcal: 240, p: 2.2, c: 64, f: 0.4, unit: "g", portion: { label: "1 pruneau (8 g)", grams: 8 } },
+
+  // ---- Ajouts : légumes ----
+  { id: "aubergine", name: "Aubergine cuite", cat: "Légumes", kcal: 25, p: 1, c: 6, f: 0.2, unit: "g" },
+  { id: "chou-fleur", name: "Chou-fleur cuit", cat: "Légumes", kcal: 25, p: 1.9, c: 5, f: 0.3, unit: "g" },
+  { id: "poireau", name: "Poireau cuit", cat: "Légumes", kcal: 30, p: 1.5, c: 6, f: 0.3, unit: "g" },
+  { id: "betterave", name: "Betterave cuite", cat: "Légumes", kcal: 43, p: 1.6, c: 10, f: 0.2, unit: "g" },
+  { id: "mais", name: "Maïs (en boîte)", cat: "Légumes", kcal: 96, p: 3.4, c: 19, f: 1.5, unit: "g" },
+  { id: "asperges", name: "Asperges", cat: "Légumes", kcal: 20, p: 2.2, c: 2, f: 0.1, unit: "g" },
+
+  // ---- Ajouts : protéines ----
+  { id: "tofu", name: "Tofu ferme", cat: "Viandes", kcal: 120, p: 13, c: 3, f: 7, unit: "g", portion: { label: "1 portion (100 g)", grams: 100 } },
+  { id: "tempeh", name: "Tempeh", cat: "Viandes", kcal: 190, p: 20, c: 8, f: 11, unit: "g" },
+  { id: "dinde-hachee", name: "Dinde hachée cuite", cat: "Viandes", kcal: 150, p: 27, c: 0, f: 4, unit: "g", portion: { label: "1 portion (120 g)", grams: 120 } },
+  { id: "thon-frais", name: "Steak de thon frais", cat: "Poissons", kcal: 130, p: 28, c: 0, f: 1, unit: "g", portion: { label: "1 pavé (130 g)", grams: 130 } },
+
+  // ---- Ajouts : laitages ----
+  { id: "emmental", name: "Emmental", cat: "Œufs & laitages", kcal: 380, p: 28, c: 0, f: 30, unit: "g", portion: { label: "1 portion (30 g)", grams: 30 } },
+  { id: "chevre", name: "Fromage de chèvre", cat: "Œufs & laitages", kcal: 290, p: 19, c: 1, f: 23, unit: "g", portion: { label: "1 portion (30 g)", grams: 30 } },
+  { id: "ricotta", name: "Ricotta", cat: "Œufs & laitages", kcal: 150, p: 11, c: 3, f: 10, unit: "g" },
+
+  // ---- Ajouts : féculents ----
+  { id: "gnocchi", name: "Gnocchi", cat: "Féculents", kcal: 160, p: 4, c: 30, f: 2, unit: "g" },
+  { id: "galette-riz", name: "Galette de riz", cat: "Féculents", kcal: 387, p: 8, c: 82, f: 3, unit: "g", portion: { label: "1 galette (9 g)", grams: 9 } },
+
+  // ---- Ajouts : boissons & divers ----
+  { id: "lait-amande", name: "Lait d'amande", cat: "Œufs & laitages", kcal: 13, p: 0.4, c: 0.3, f: 1.1, unit: "ml", portion: { label: "1 verre (200 ml)", grams: 200 } },
+  { id: "boisson-soja", name: "Boisson au soja", cat: "Œufs & laitages", kcal: 40, p: 3.3, c: 1.6, f: 1.8, unit: "ml", portion: { label: "1 verre (200 ml)", grams: 200 } },
+  { id: "compote", name: "Compote de pomme (sans sucre)", cat: "Fruits", kcal: 45, p: 0.2, c: 11, f: 0.1, unit: "g", portion: { label: "1 gourde (90 g)", grams: 90 } },
+  { id: "sauce-tomate", name: "Sauce tomate", cat: "Divers", kcal: 35, p: 1.5, c: 6, f: 0.5, unit: "g" },
+  { id: "mayonnaise", name: "Mayonnaise", cat: "Divers", kcal: 680, p: 1, c: 2, f: 75, unit: "g", portion: { label: "1 c. à s. (15 g)", grams: 15 } },
 ];
 
 export const FOOD_CATEGORIES = Array.from(new Set(FOODS.map((f) => f.cat)));
@@ -132,6 +174,8 @@ export const FOOD_CATEGORIES = Array.from(new Set(FOODS.map((f) => f.cat)));
 export function norm(s: string): string {
   return s
     .toLowerCase()
+    .replace(/\u0153/g, "oe")
+    .replace(/\u00e6/g, "ae")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 }
