@@ -166,6 +166,29 @@ export const FOODS: Food[] = [
   { id: "compote", name: "Compote de pomme (sans sucre)", cat: "Fruits", kcal: 45, p: 0.2, c: 11, f: 0.1, unit: "g", portion: { label: "1 gourde (90 g)", grams: 90 } },
   { id: "sauce-tomate", name: "Sauce tomate", cat: "Divers", kcal: 35, p: 1.5, c: 6, f: 0.5, unit: "g" },
   { id: "mayonnaise", name: "Mayonnaise", cat: "Divers", kcal: 680, p: 1, c: 2, f: 75, unit: "g", portion: { label: "1 c. à s. (15 g)", grams: 15 } },
+
+  // ---- Ajouts : poissons méditerranéens ----
+  { id: "merlan", name: "Merlan cuit", cat: "Poissons", kcal: 90, p: 18, c: 0, f: 1, unit: "g", portion: { label: "1 filet (120 g)", grams: 120 } },
+  { id: "merou", name: "Mérou cuit", cat: "Poissons", kcal: 105, p: 22, c: 0, f: 1.5, unit: "g", portion: { label: "1 pavé (130 g)", grams: 130 } },
+  { id: "daurade", name: "Daurade / dorade cuite", cat: "Poissons", kcal: 120, p: 22, c: 0, f: 3.5, unit: "g", portion: { label: "1 filet (130 g)", grams: 130 } },
+  { id: "sar", name: "Sar (sargue) cuit", cat: "Poissons", kcal: 100, p: 20, c: 0, f: 2, unit: "g", portion: { label: "1 portion (130 g)", grams: 130 } },
+  { id: "girelle", name: "Girelle cuite", cat: "Poissons", kcal: 95, p: 19, c: 0, f: 1.5, unit: "g" },
+  { id: "rouget", name: "Rouget cuit", cat: "Poissons", kcal: 120, p: 20, c: 0, f: 4, unit: "g", portion: { label: "1 portion (120 g)", grams: 120 } },
+  { id: "bar-loup", name: "Bar (loup) cuit", cat: "Poissons", kcal: 124, p: 23, c: 0, f: 3, unit: "g", portion: { label: "1 filet (130 g)", grams: 130 } },
+  { id: "sardine-fraiche", name: "Sardine fraîche grillée", cat: "Poissons", kcal: 180, p: 25, c: 0, f: 9, unit: "g" },
+  { id: "anchois-frais", name: "Anchois frais", cat: "Poissons", kcal: 130, p: 20, c: 0, f: 5, unit: "g" },
+  { id: "poulpe", name: "Poulpe cuit", cat: "Poissons", kcal: 82, p: 15, c: 2, f: 1, unit: "g" },
+  { id: "calamar", name: "Calamar / encornet", cat: "Poissons", kcal: 92, p: 15.6, c: 3, f: 1.4, unit: "g" },
+
+  // ---- Ajouts : méditerranéen ----
+  { id: "olives-noires", name: "Olives noires", cat: "Divers", kcal: 150, p: 1, c: 4, f: 15, unit: "g", portion: { label: "5 olives (15 g)", grams: 15 } },
+  { id: "olives-vertes", name: "Olives vertes", cat: "Divers", kcal: 145, p: 1, c: 4, f: 15, unit: "g", portion: { label: "5 olives (15 g)", grams: 15 } },
+  { id: "figue", name: "Figue fraîche", cat: "Fruits", kcal: 74, p: 0.8, c: 16, f: 0.3, unit: "g", portion: { label: "1 figue (50 g)", grams: 50 } },
+  { id: "grenade", name: "Grenade (graines)", cat: "Fruits", kcal: 83, p: 1.7, c: 19, f: 1.2, unit: "g" },
+  { id: "artichaut", name: "Artichaut cuit", cat: "Légumes", kcal: 47, p: 3.3, c: 6, f: 0.2, unit: "g" },
+  { id: "fenouil", name: "Fenouil cuit", cat: "Légumes", kcal: 28, p: 1.2, c: 5, f: 0.2, unit: "g" },
+  { id: "halloumi", name: "Halloumi", cat: "Œufs & laitages", kcal: 320, p: 22, c: 2, f: 25, unit: "g", portion: { label: "1 portion (30 g)", grams: 30 } },
+  { id: "taboule", name: "Taboulé", cat: "Féculents", kcal: 130, p: 3, c: 20, f: 4, unit: "g" },
 ];
 
 export const FOOD_CATEGORIES = Array.from(new Set(FOODS.map((f) => f.cat)));
