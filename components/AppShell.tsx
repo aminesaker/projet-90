@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAuth } from "./AuthProvider";
 import Login from "./Login";
 import Nav from "./Nav";
+import CoachBadge from "./CoachBadge";
 import { Spinner } from "./ui";
 import { IS_CONFIGURED } from "@/lib/config";
 
@@ -36,16 +37,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="text-lg font-extrabold tracking-tight">
             <span className="text-brand">PROJET</span> 90
           </Link>
-          <Link
-            href="/profil"
-            className="h-9 w-9 rounded-full bg-panel2 border border-line flex items-center justify-center text-white/70"
-            aria-label="Profil"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-            </svg>
-          </Link>
+          <div className="flex items-center gap-2">
+            <CoachBadge />
+            <Link
+              href="/profil"
+              className="h-9 w-9 rounded-full bg-panel2 border border-line flex items-center justify-center text-white/70"
+              aria-label="Profil"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </header>
 

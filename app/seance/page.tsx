@@ -1,38 +1,72 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthProvider";
-import { PROGRAM, type WorkoutDay, type Exercise } from "@/lib/program";
+import { useProfile } from "@/lib/hooks";
+import { fetchProgram } from "@/lib/programs";
+import type { ProgramDay, ProgramExercise } from "@/lib/types";
 import { todayISO, addDays, humanDate, weekdayOf } from "@/lib/date";
-import { Card, Progress, Spinner } from "@/components/ui";
+import { Card, Progress, Spinner, Btn } from "@/components/ui";
 import RestTimer from "@/components/RestTimer";
 
-type DoneMap = Record<string, boolean>; // key = `${exercise_id}:${set_index}`
+type DoneMap = Record<string, boolean>; // clé = `${exercise_id}:${set_index}`
 
 export default function SeancePage() {
   const { userId } = useAuth();
+  const { profile, loading: profileLoading } = useProfile();
   const [date, setDate] = useState(todayISO());
 
-  // Jour du programme suggéré selon le jour de la semaine
-  const suggested = useMemo(
-    () => PROGRAM.find((d) => d.weekday === weekdayOf(date)),
-    [date]
-  );
-  const [dayId, setDayId] = useState<string>(suggested?.id ?? PROGRAM[0].id);
-
-  useEffect(() => {
-    setDayId(suggested?.id ?? PROGRAM[0].id);
-  }, [suggested]);
-
-  const day = PROGRAM.find((d) => d.id === dayId)!;
-
+  const [program, setProgram] = useState<ProgramDay[]>([]);
+  const [programLoading, setProgramLoading] = useState(true);
+  const [dayId, setDayId] = useState<string | null>(null);
   const [done, setDone] = useState<DoneMap>({});
   const [loading, setLoading] = useState(true);
   const [timer, setTimer] = useState<{ seconds: number; label: string } | null>(null);
 
+  const activeProgramId = profile?.active_program_id ?? null;
+
+  // Charge le programme actif de l'utilisateur
+  useEffect(() => {
+    let cancelled = false;
+    async function run() {
+      if (profileLoading) return;
+      if (!activeProgramId) {
+        setProgram([]);
+        setProgramLoading(false);
+        return;
+      }
+      setProgramLoading(true);
+      const days = await fetchProgram(activeProgramId);
+      if (!cancelled) {
+        setProgram(days);
+        setProgramLoading(false);
+      }
+    }
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeProgramId, profileLoading]);
+
+  // Séance suggérée selon le jour de la semaine
+  const suggested = useMemo(
+    () => program.find((d) => d.weekday === weekdayOf(date)),
+    [program, date]
+  );
+
+  useEffect(() => {
+    setDayId(suggested?.id ?? program[0]?.id ?? null);
+  }, [suggested, program]);
+
+  const day = program.find((d) => d.id === dayId) ?? null;
+
   const load = useCallback(async () => {
-    if (!userId) return;
+    if (!userId || !dayId) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const { data } = await supabase
       .from("p90_workout_sets")
@@ -52,8 +86,8 @@ export default function SeancePage() {
     load();
   }, [load]);
 
-  async function toggle(ex: Exercise, setIndex: number) {
-    if (!userId) return;
+  async function toggle(ex: ProgramExercise, setIndex: number) {
+    if (!userId || !dayId) return;
     const key = `${ex.id}:${setIndex}`;
     const now = !done[key];
     setDone((d) => ({ ...d, [key]: now }));
@@ -82,33 +116,59 @@ export default function SeancePage() {
     }
   }
 
-  const totalSets = day.exercises.reduce((s, e) => s + e.sets, 0);
+  if (profileLoading || programLoading) return <Spinner />;
+
+  // Aucun programme actif : on oriente vers l'éditeur
+  if (!activeProgramId || program.length === 0) {
+    return (
+      <div className="space-y-5">
+        <Card className="space-y-3 text-center py-8">
+          <div className="text-lg font-bold">Pas encore de programme</div>
+          <p className="text-sm text-white/50">
+            Crée tes séances ou pars d&apos;un modèle pour commencer à t&apos;entraîner.
+          </p>
+          <Link href="/programme" className="block">
+            <Btn className="w-full">Créer mon programme</Btn>
+          </Link>
+        </Card>
+      </div>
+    );
+  }
+
+  const exercises = day?.exercises ?? [];
+  const totalSets = exercises.reduce((s, e) => s + e.sets, 0);
   const doneSets = Object.values(done).filter(Boolean).length;
 
   return (
     <div className="space-y-5">
       {/* Date */}
       <div className="flex items-center justify-between">
-        <button onClick={() => setDate(addDays(date, -1))} className="px-3 py-1 text-white/60 text-xl">‹</button>
+        <button onClick={() => setDate(addDays(date, -1))} className="px-3 py-1 text-white/60 text-xl">
+          ‹
+        </button>
         <div className="text-center">
           <div className="font-semibold">{humanDate(date)}</div>
           {date !== todayISO() && (
             <button onClick={() => setDate(todayISO())} className="text-xs text-brand underline">
-              aujourd'hui
+              aujourd&apos;hui
             </button>
           )}
         </div>
-        <button onClick={() => setDate(addDays(date, 1))} className="px-3 py-1 text-white/60 text-xl">›</button>
+        <button onClick={() => setDate(addDays(date, 1))} className="px-3 py-1 text-white/60 text-xl">
+          ›
+        </button>
       </div>
 
-      {/* Choix du jour d'entraînement */}
+      {/* Choix de la séance */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar">
-        {PROGRAM.map((d) => (
+        {program.map((d) => (
           <button
             key={d.id}
             onClick={() => setDayId(d.id)}
             className={`whitespace-nowrap rounded-xl px-3 py-2 text-sm border ${
-              d.id === dayId ? "bg-brand text-ink border-brand font-semibold" : "bg-panel2 border-line text-white/60"
+              d.id === dayId
+                ? "bg-brand text-ink border-brand font-semibold"
+                : "bg-panel2 border-line text-white/60"
             }`}
           >
             {d.label}
@@ -116,26 +176,28 @@ export default function SeancePage() {
         ))}
       </div>
 
-      {/* En-tête séance */}
-      <Card>
-        <div className="text-xs text-brand uppercase tracking-wide">{day.focus}</div>
-        <div className="text-lg font-bold">{day.title}</div>
-        <div className="mt-3 flex items-center gap-3">
-          <div className="flex-1">
-            <Progress value={doneSets} max={totalSets} color="#22d3a6" />
+      {day && (
+        <Card>
+          {day.focus && (
+            <div className="text-xs text-brand uppercase tracking-wide">{day.focus}</div>
+          )}
+          <div className="text-lg font-bold">{day.title}</div>
+          <div className="mt-3 flex items-center gap-3">
+            <div className="flex-1">
+              <Progress value={doneSets} max={totalSets} color="#22d3a6" />
+            </div>
+            <div className="text-sm font-semibold text-white/70">
+              {doneSets}/{totalSets} séries
+            </div>
           </div>
-          <div className="text-sm font-semibold text-white/70">
-            {doneSets}/{totalSets} séries
-          </div>
-        </div>
-      </Card>
+        </Card>
+      )}
 
-      {/* Exercices */}
       {loading ? (
         <Spinner />
       ) : (
         <div className="space-y-3">
-          {day.exercises.map((ex) => {
+          {exercises.map((ex) => {
             const exDone = Array.from({ length: ex.sets }).filter(
               (_, i) => done[`${ex.id}:${i + 1}`]
             ).length;
@@ -190,12 +252,14 @@ export default function SeancePage() {
         </div>
       )}
 
+      <div className="text-center">
+        <Link href="/programme" className="text-xs text-white/40 underline">
+          Modifier mon programme
+        </Link>
+      </div>
+
       {timer && (
-        <RestTimer
-          seconds={timer.seconds}
-          label={timer.label}
-          onClose={() => setTimer(null)}
-        />
+        <RestTimer seconds={timer.seconds} label={timer.label} onClose={() => setTimer(null)} />
       )}
     </div>
   );

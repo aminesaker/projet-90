@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthProvider";
@@ -7,6 +8,7 @@ import { useProfile } from "@/lib/hooks";
 import { todayISO, humanDate } from "@/lib/date";
 import { Card, Input, Btn, Spinner, Section } from "@/components/ui";
 import type { WeightLog } from "@/lib/types";
+import CoachSection from "@/components/CoachSection";
 
 export default function ProfilPage() {
   const { userId, session } = useAuth();
@@ -18,6 +20,7 @@ export default function ProfilPage() {
   const [bf, setBf] = useState("");
 
   // champs profil
+  const [name, setName] = useState("");
   const [height, setHeight] = useState("");
   const [goal, setGoal] = useState("");
   const [kcal, setKcal] = useState("");
@@ -44,6 +47,7 @@ export default function ProfilPage() {
 
   useEffect(() => {
     if (profile) {
+      setName(profile.display_name ?? "");
       setHeight(profile.height_cm?.toString() ?? "");
       setGoal(profile.goal_weight?.toString() ?? "");
       setKcal(profile.target_kcal.toString());
@@ -77,6 +81,7 @@ export default function ProfilPage() {
     await supabase
       .from("p90_profiles")
       .update({
+        display_name: name.trim() || null,
         height_cm: height ? Number(height) : null,
         goal_weight: goal ? Number(goal) : null,
         target_kcal: Number(kcal) || 2500,
@@ -148,6 +153,15 @@ export default function ProfilPage() {
 
       <Section title="Objectifs nutritionnels (par jour)">
         <Card className="space-y-3">
+          <div>
+            <label className="text-xs text-white/60">Prénom affiché</label>
+            <Input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Ton prénom"
+            />
+          </div>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Taille (cm)" value={height} set={setHeight} />
             <Field label="Poids objectif (kg)" value={goal} set={setGoal} />
@@ -161,6 +175,22 @@ export default function ProfilPage() {
           </Btn>
         </Card>
       </Section>
+
+      <Section title="Entraînement">
+        <Link href="/programme">
+          <Card className="flex items-center justify-between">
+            <div>
+              <div className="font-semibold text-sm">Mon programme</div>
+              <div className="text-[11px] text-white/45">
+                Créer et modifier mes séances et mes exercices
+              </div>
+            </div>
+            <span className="text-brand text-sm">Ouvrir →</span>
+          </Card>
+        </Link>
+      </Section>
+
+      <CoachSection coachCode={profile?.coach_code ?? null} />
 
       <Section title="Compte">
         <Card className="space-y-3">

@@ -13,6 +13,9 @@ export type Profile = {
   target_carbs: number;
   target_fat: number;
   goal_weight: number | null;
+  display_name: string | null;
+  active_program_id: string | null;
+  coach_code: string | null;
 };
 
 export type WeightLog = {
@@ -66,5 +69,44 @@ export type BudgetItem = {
   price: number;
   category: string | null;
   bought: boolean;
+  created_at?: string;
+};
+
+export type Program = {
+  id: string;
+  user_id: string;
+  name: string;
+  description: string | null;
+  is_template: boolean;
+  created_at?: string;
+};
+
+export type ProgramExercise = {
+  id: string;
+  day_id: string;
+  name: string;
+  sets: number;
+  reps: string;
+  rest: number;
+  note: string | null;
+  position: number;
+};
+
+export type ProgramDay = {
+  id: string;
+  program_id: string;
+  weekday: number;
+  label: string;
+  title: string;
+  focus: string | null;
+  position: number;
+  exercises?: ProgramExercise[];
+};
+
+export type CoachLink = {
+  id: string;
+  coach_id: string;
+  athlete_id: string;
+  status: "accepted" | "revoked";
   created_at?: string;
 };

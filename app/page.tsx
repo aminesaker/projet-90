@@ -6,9 +6,9 @@ import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthProvider";
 import { useProfile } from "@/lib/hooks";
 import { todayISO, humanDate, weekdayOf } from "@/lib/date";
-import { PROGRAM } from "@/lib/program";
+import { fetchProgram } from "@/lib/programs";
 import { Card, Progress, Spinner } from "@/components/ui";
-import type { WeightLog } from "@/lib/types";
+import type { WeightLog, ProgramDay } from "@/lib/types";
 
 export default function Dashboard() {
   const { userId } = useAuth();
@@ -19,9 +19,33 @@ export default function Dashboard() {
   const [totals, setTotals] = useState({ kcal: 0, p: 0, c: 0, f: 0 });
   const [weight, setWeight] = useState<WeightLog | null>(null);
   const [doneSets, setDoneSets] = useState(0);
+  const [program, setProgram] = useState<ProgramDay[]>([]);
 
-  const suggested = useMemo(() => PROGRAM.find((d) => d.weekday === weekdayOf(today)), [today]);
-  const totalSets = suggested ? suggested.exercises.reduce((s, e) => s + e.sets, 0) : 0;
+  const activeProgramId = profile?.active_program_id ?? null;
+
+  useEffect(() => {
+    let cancelled = false;
+    async function run() {
+      if (!activeProgramId) {
+        setProgram([]);
+        return;
+      }
+      const days = await fetchProgram(activeProgramId);
+      if (!cancelled) setProgram(days);
+    }
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeProgramId]);
+
+  const suggested = useMemo(
+    () => program.find((d) => d.weekday === weekdayOf(today)),
+    [program, today]
+  );
+  const totalSets = suggested
+    ? (suggested.exercises ?? []).reduce((s, e) => s + e.sets, 0)
+    : 0;
 
   const load = useCallback(async () => {
     if (!userId) return;
@@ -59,7 +83,9 @@ export default function Dashboard() {
     <div className="space-y-5">
       <div>
         <div className="text-white/40 text-sm capitalize">{humanDate(today)}</div>
-        <h1 className="text-2xl font-extrabold">Salut Amine 👊</h1>
+        <h1 className="text-2xl font-extrabold">
+          Salut{profile?.display_name ? ` ${profile.display_name}` : ""} 👊
+        </h1>
       </div>
 
       {/* Poids */}
